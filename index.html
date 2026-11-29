@@ -1,0 +1,556 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مهندس الرياضيات</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap">
+<style id="css">
+/* تخطيط: ورق رسم هندسي (شبكة خفيفة)، بطاقات بيضاء، ألوان حبر أزرق وزاوية كهرمانية */
+:root{--bg:#EDF2F8;--grid:rgba(15,39,66,.055);--surface:#FFFFFF;--surface2:#F2F6FB;--ink:#0F2742;--muted:#4F647C;--line:#C9D6E6;--accent:#0B5FCC;--accent-ink:#FFFFFF;--amber:#B86E00;--good:#13795B;--bad:#B3261E;--tri:#DCEAFB;
+--f-head:'Cairo',system-ui,sans-serif;--f-body:'Tajawal',system-ui,sans-serif;--f-math:'STIX Two Text',Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1424;--grid:rgba(160,200,255,.06);--surface:#10223A;--surface2:#0D1B30;--ink:#E7EFFA;--muted:#9DB1CB;--line:#25405F;--accent:#5BA3FF;--accent-ink:#06182E;--amber:#F2B445;--good:#46C29A;--bad:#FF8A80;--tri:#17345A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1424;--grid:rgba(160,200,255,.06);--surface:#10223A;--surface2:#0D1B30;--ink:#E7EFFA;--muted:#9DB1CB;--line:#25405F;--accent:#5BA3FF;--accent-ink:#06182E;--amber:#F2B445;--good:#46C29A;--bad:#FF8A80;--tri:#17345A;color-scheme:dark}
+*{box-sizing:border-box}
+html{direction:rtl}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:400 16px/1.75 var(--f-body);min-height:100vh}
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.4;margin:0;text-wrap:balance}
+p{margin:0 0 .6em}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:20px;padding-bottom:48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn{font:700 15px var(--f-head);border:1.5px solid var(--accent);border-radius:10px;padding:9px 16px;background:transparent;color:var(--accent);cursor:pointer;min-height:44px}
+.btn.pri{background:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.lite{border-color:var(--line);color:var(--muted)}
+.lnk{font:600 14px var(--f-body);background:none;border:0;color:var(--muted);cursor:pointer;padding:8px 10px;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+input[type=text],input[type=password],input[type=tel],input:not([type]),input[type=search]{font:500 17px var(--f-body);width:100%;min-height:46px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+label{font-weight:700;display:block;margin-bottom:6px}
+.err{color:var(--bad);font-weight:700;margin:10px 0 0}
+.chip{display:inline-block;font:700 14px var(--f-head);background:var(--amber);color:var(--surface);padding:2px 12px;border-radius:99px}
+.logo{width:46px;height:46px;flex:none;color:var(--accent)}
+.logo .a{stroke:var(--amber)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h1{font-size:1.7rem;font-weight:800}
+.brand .grade{font:700 15px var(--f-head);color:var(--amber);margin:0}
+/* login */
+.login{display:grid;gap:20px;max-width:620px;margin:0 auto;padding-top:4vh}
+.login-card .sub{color:var(--muted);margin:14px 0 18px}
+.pwrow{display:flex;gap:10px}
+.pwrow .btn{flex:none}
+.icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.ic{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);background:var(--surface);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500;line-height:1.45;min-width:0}
+.ic:hover{border-color:var(--accent)}
+.ic svg{flex:none;width:30px;height:30px;color:var(--accent);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic .num{display:block;font:600 14px var(--f-math);color:var(--muted);direction:ltr;text-align:right}
+/* app */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.brand.sm .logo{width:36px;height:36px}
+.brand.sm b{font:800 1.15rem var(--f-head);display:block;line-height:1.2}
+.brand.sm .grade{font-size:13px}
+.lesson-head{margin:8px 0 16px}
+.lesson-head h1{font-size:1.5rem;margin:8px 0 2px}
+.lesson-head p{color:var(--muted);margin:0}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:18px}
+.tabs button{flex:1;font:700 16px var(--f-head);border:0;border-radius:8px;padding:10px 8px;background:transparent;color:var(--muted);cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
+.explain{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
+.llist{display:flex;flex-direction:column;gap:6px}
+.llist button{display:flex;gap:10px;align-items:center;text-align:right;font:600 14.5px/1.4 var(--f-body);padding:9px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;cursor:pointer;min-height:44px}
+.llist button.on{border-color:var(--accent);box-shadow:inset -4px 0 0 var(--accent)}
+.llist .no{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font:700 13px var(--f-math);color:var(--muted)}
+.lesson h2{font-size:1.35rem;margin-bottom:12px}
+.intro{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.formulas>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;overflow-x:auto}
+.prob{border-top:2px solid var(--line);padding-top:14px}
+.prob-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.prob-h h3{font-size:1.15rem}
+.prob-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:center}
+.fig{min-width:0;text-align:center}
+.q{font-size:1.08rem;font-weight:500}
+.ask{margin-top:12px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.ar{display:flex;gap:10px}.ar .btn{flex:none}
+.fb{margin:8px 0 0;font-weight:700;min-height:1.5em}
+.fb.ok{color:var(--good)}.fb.bad{color:var(--bad)}
+.steps{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;animation:in .25s ease-out}
+.step .sn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 14px var(--f-math)}
+.step>div{min-width:0;overflow-x:auto}
+.step.fin{border-color:var(--good);background:var(--surface2)}
+.step.fin .sn{background:var(--good)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step{animation:none}}
+.sbtn{display:flex;gap:10px;flex-wrap:wrap}
+.m{font-family:var(--f-math);font-size:1.15em;display:inline-block;max-width:100%;vertical-align:middle;white-space:normal;line-height:1.9;padding:2px 0}
+@media (max-width:480px){.m{font-size:1.05em}}
+.m i{font-style:italic}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .2em;line-height:1.25}
+.fr>span{padding:0 .25em}.fr>.n{border-bottom:1.5px solid currentColor}
+kbd{font:600 13px var(--f-math);background:var(--surface2);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;margin:0 2px;direction:ltr;display:inline-block}
+.tblwrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;min-width:100%;text-align:center}
+th,td{border:1px solid var(--line);padding:6px 10px}
+th{background:var(--surface2);font-family:var(--f-math)}
+.tri,.gsvg{width:100%;max-width:360px;height:auto}
+.tf{fill:var(--tri);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.ra{fill:none;stroke:var(--ink);stroke-width:1.5}
+.arc{fill:none;stroke:var(--amber);stroke-width:2.5}
+.sl{font:700 15px var(--f-math);fill:var(--ink);text-anchor:middle}
+.sl.s{text-anchor:start}.sl.u{fill:var(--accent)}
+.vt{font:600 13px var(--f-body);fill:var(--muted);text-anchor:middle}
+.an{font:italic 700 16px var(--f-math);fill:var(--amber);text-anchor:middle}
+.ax{stroke:var(--muted);stroke-width:1.2;fill:none}
+.ln{stroke:var(--accent);stroke-width:2.5;fill:none}
+.dash{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+.explore{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+.ctl fieldset{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:6px 12px}
+.ctl legend{font-weight:700;padding:0 6px}
+.ctl .rad{display:inline-flex;align-items:center;gap:6px;margin-inline-end:16px;font-weight:500;min-height:36px}
+.ctl .rad input{width:18px;height:18px;accent-color:var(--accent)}
+.rt{display:grid;gap:4px}
+.rt>div{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;overflow-x:auto}
+.hint{color:var(--muted);font-size:.95rem}
+/* exam */
+.xcard{max-width:760px;margin:0 auto}
+.xcard h2{font-size:1.4rem;margin-bottom:10px}
+.xcard ul{padding-inline-start:20px;margin:8px 0 16px}
+.bar{height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.xmeta{display:flex;justify-content:space-between;color:var(--muted);font-weight:700;gap:10px;flex-wrap:wrap}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.opt{font:600 18px var(--f-math);display:flex;justify-content:center;align-items:center;text-align:center;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px;min-height:58px;cursor:pointer;overflow-x:auto}
+.opt[aria-pressed=true]{border-color:var(--accent);background:var(--surface2);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt.good{border-color:var(--good)}.opt.wrong{border-color:var(--bad)}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.score{font:800 3.2rem var(--f-head);color:var(--accent);line-height:1.1;direction:ltr;text-align:center}
+.res{text-align:center;margin-bottom:14px}
+.rv{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--surface)}
+.rv summary{cursor:pointer;padding:10px 12px;font-weight:700;min-height:44px}
+.rv .in{padding:0 12px 12px}
+.rv.ok summary{color:var(--good)}.rv.no summary{color:var(--bad)}
+.msgbox{white-space:pre-wrap;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.95rem}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.tform{display:grid;gap:14px;max-width:520px}
+.note{color:var(--muted);font-size:.93rem}
+@media (max-width:860px){
+ .explain{grid-template-columns:minmax(0,1fr)}
+ .llist{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+ .llist button{flex:none;white-space:nowrap}
+ .prob-grid,.explore{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){.pwrow,.ar{flex-direction:column}.brand h1{font-size:1.45rem}.opts{grid-template-columns:1fr 1fr}}
+</style>
+<div id="app"></div>
+<script id="cfg" type="application/json">{"sp":"7t6dnlkiza","tp":"1f9i2t1u0fj","wa":"96569943365"}</script>
+<script id="main">
+'use strict';
+const HAS=typeof document!=='undefined';
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const CFG=HAS?JSON.parse($('#cfg').textContent):{};
+const TITLE='مهندس الرياضيات';
+const FONTS='https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap';
+const RESET=':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}';
+const LINKS={wa1:'https://wa.me/96569943365',tg:'https://t.me/+pjyOcLAg1NY3ZTRk',ig:'https://www.instagram.com/seddd.ra?avpt=MWhodWRzcWlseTE5cQ%3D%3D&utm_source=qr',wac:'https://chat.whatsapp.com/EvF5xxo70IkLfv2zuS9FWO',wa2:'https://wa.me/201023083227'};
+
+/* ---------- أدوات ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[ri(0,a.length-1)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fx=(x,d)=>Number(x).toFixed(d==null?2:d);
+const fr=(n,d)=>`<span class="fr"><span class="n">${n}</span><span class="d">${d}</span></span>`;
+const sf=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d}return d===1?`${n}`:fr(n,d)};
+const rd=(n,d)=>gcd(n,d)>1?`${fr(n,d)} = ${sf(n,d)}`:fr(n,d);
+const M=s=>`<span class="m" dir="ltr">${s}</span>`;
+const TH='<i>θ</i>',AL='<i>α</i>';
+const K=s=>`<kbd>${s}</kbd>`;
+const lab=f=>M(`${f} ${TH}`);
+function dms(x){let d=Math.floor(x),mm=(x-d)*60,m=Math.floor(mm),s=Math.round((mm-m)*60*100)/100;if(s>=60){s=0;m++}if(m>=60){m=0;d++}return `${d}° ${m}′ ${s}″`}
+const ARD='٠١٢٣٤٥٦٧٨٩';
+const norm=s=>String(s).trim().replace(/[٠-٩]/g,d=>ARD.indexOf(d)).toLowerCase();
+function hash(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+const hp=s=>hash('mr10|'+norm(s));
+function parseNum(s){s=String(s).trim().replace(/[٠-٩]/g,d=>ARD.indexOf(d)).replace(/[٫,]/g,'.').replace(/[−–]/g,'-').replace(/\s+/g,'');if(!s)return NaN;if(s.includes('/')){const[a,b]=s.split('/');const x=Number(a),y=Number(b);return y?x/y:NaN}return Number(s)}
+
+/* ---------- مثلثات ونسب ---------- */
+const TR=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[9,40,41],[12,35,37],[6,8,10],[9,12,15],[15,20,25],[10,24,26],[12,16,20]];
+let lastT=-1;
+function triple(){let i;do{i=ri(0,TR.length-1)}while(i===lastT);lastT=i;let[a,b,c]=TR[i];if(Math.random()<.5)[a,b]=[b,a];return{opp:a,adj:b,hyp:c}}
+const RAT={sin:t=>[t.opp,t.hyp],cos:t=>[t.adj,t.hyp],tan:t=>[t.opp,t.adj],csc:t=>[t.hyp,t.opp],sec:t=>[t.hyp,t.adj],cot:t=>[t.adj,t.opp]};
+const WORD={sin:['المقابل','الوتر'],cos:['المجاور','الوتر'],tan:['المقابل','المجاور'],csc:['الوتر','المقابل'],sec:['الوتر','المجاور'],cot:['المجاور','المقابل']};
+const rVal=(f,t)=>{const[n,d]=RAT[f](t);return n/d};
+const rHtml=(f,t)=>{const[n,d]=RAT[f](t);return sf(n,d)};
+const rKey=(f,t)=>{const[n,d]=RAT[f](t),g=gcd(n,d);return n/g+'/'+d/g};
+const trig=(f,a)=>f==='sin'?Math.sin(rad(a)):f==='cos'?Math.cos(rad(a)):f==='tan'?Math.tan(rad(a)):f==='csc'?1/Math.sin(rad(a)):f==='sec'?1/Math.cos(rad(a)):1/Math.tan(rad(a));
+
+function triSVG(o){
+ const W=320,H=220,pad=38,adj=o.adj,opp=o.opp;
+ const sc=Math.min((W-2*pad-24)/adj,(H-2*pad)/opp),w=adj*sc,hh=opp*sc;
+ const x0=(W-w)/2-8,y0=(H+hh)/2,L=Math.hypot(w,hh),th=Math.atan2(hh,w);
+ const f=n=>n.toFixed(1);
+ const A=[x0,y0],C=[x0+w,y0],B=[x0+w,y0-hh];
+ let s=`<svg class="tri" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.alt||'مثلث قائم الزاوية')}">`;
+ s+=`<polygon class="tf" points="${f(A[0])},${f(A[1])} ${f(B[0])},${f(B[1])} ${f(C[0])},${f(C[1])}"/>`;
+ if(!o.noRA){const r=Math.min(11,hh*.4,w*.4);s+=`<path class="ra" d="M${f(C[0]-r)} ${f(C[1])}V${f(C[1]-r)}H${f(C[0])}"/>`}
+ const r=Math.min(30,w*.55,L*.45);
+ s+=`<path class="arc" d="M${f(x0+r)} ${f(y0)}A${f(r)} ${f(r)} 0 0 0 ${f(x0+r*Math.cos(th))} ${f(y0-r*Math.sin(th))}"/>`;
+ s+=`<text class="an" x="${f(x0+(r+15)*Math.cos(th/2))}" y="${f(y0-(r+15)*Math.sin(th/2)+5)}">${o.ang||'θ'}</text>`;
+ if(o.ang2){const r2=Math.min(24,hh*.5,L*.35),ux=-w/L,uy=hh/L,ex=ux,ey=uy+1,el=Math.hypot(ex,ey);
+  s+=`<path class="arc" d="M${f(B[0]+r2*ux)} ${f(B[1]+r2*uy)}A${f(r2)} ${f(r2)} 0 0 0 ${f(B[0])} ${f(B[1]+r2)}"/>`;
+  s+=`<text class="an" x="${f(B[0]+(r2+13)*ex/el)}" y="${f(B[1]+(r2+13)*ey/el+5)}">${o.ang2}</text>`}
+ if(!o.noV){s+=`<text class="vt" x="${f(x0-12)}" y="${f(y0+16)}">A</text><text class="vt" x="${f(C[0]+12)}" y="${f(C[1]+16)}">C</text><text class="vt" x="${f(B[0]+12)}" y="${f(B[1]-6)}">B</text>`}
+ const cls=t=>/^[x?hL]$/.test(t)?' u':'';
+ if(o.la)s+=`<text class="sl${cls(o.la)}" x="${f(x0+w/2)}" y="${f(y0+24)}">${o.la}</text>`;
+ if(o.lo)s+=`<text class="sl s${cls(o.lo)}" x="${f(C[0]+12)}" y="${f(y0-hh/2+5)}">${o.lo}</text>`;
+ if(o.lh)s+=`<text class="sl${cls(o.lh)}" x="${f(x0+w/2-16*hh/L)}" y="${f(y0-hh/2-16*w/L+5)}">${o.lh}</text>`;
+ return s+'</svg>';
+}
+function slopeSVG(m,b,theta){
+ const S=21,W=300,H=216,ox=150,oy=150,X=x=>ox+x*S,Y=y=>oy-y*S;
+ const x1=-7,x2=7;
+ let s=`<svg class="gsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="مستقيم في المستوى الإحداثي"><defs><clipPath id="cp"><rect x="2" y="2" width="296" height="212"/></clipPath></defs>`;
+ s+=`<path class="ax" d="M2 ${oy}H298M${ox} 2V214"/><text class="vt" x="290" y="${oy-6}">x</text><text class="vt" x="${ox+10}" y="14">y</text>`;
+ s+=`<path class="ln" clip-path="url(#cp)" d="M${X(x1)} ${Y(m*x1+b)}L${X(x2)} ${Y(m*x2+b)}"/>`;
+ const xi=-b/m,cx=X(xi),r=24,t=rad(theta);
+ s+=`<path class="arc" d="M${cx+r} ${oy}A${r} ${r} 0 ${theta>180?1:0} 0 ${(cx+r*Math.cos(t)).toFixed(1)} ${(oy-r*Math.sin(t)).toFixed(1)}"/>`;
+ s+=`<text class="an" x="${(cx+(r+14)*Math.cos(t/2)).toFixed(1)}" y="${(oy-(r+14)*Math.sin(t/2)+5).toFixed(1)}">θ</text></svg>`;
+ return s;
+}
+
+/* ---------- المسائل (دروس الشرح) ---------- */
+function gRatios(){
+ const t=triple(),hid=Math.random()<.4,f=pick(['sin','cos','tan']),st=[];
+ if(hid)st.push(`الوتر غير معلوم، نحسبه بنظرية فيثاغورث (c هو الوتر):<br>${M(`c² = ${t.opp}² + ${t.adj}² = ${t.opp**2} + ${t.adj**2} = ${t.hyp**2} ⟹ c = ${t.hyp}`)}`);
+ st.push(M(`sin ${TH} = ${fr('المقابل','الوتر')} = ${rd(t.opp,t.hyp)}`));
+ st.push(M(`cos ${TH} = ${fr('المجاور','الوتر')} = ${rd(t.adj,t.hyp)}`));
+ st.push(M(`tan ${TH} = ${fr('المقابل','المجاور')} = ${rd(t.opp,t.adj)}`));
+ return{svg:triSVG({opp:t.opp,adj:t.adj,lo:''+t.opp,la:''+t.adj,lh:hid?'?':''+t.hyp}),
+  q:`في المثلث القائم المرسوم${hid?' (الوتر غير معلوم)':''}، أوجد ${lab('sin')} و ${lab('cos')} و ${lab('tan')}.`,
+  ask:{label:`اكتب قيمة ${lab(f)} ككسر أو عدد عشري`,v:rVal(f,t),tol:.006},steps:st,
+  final:M(`sin ${TH} = ${rHtml('sin',t)} ، cos ${TH} = ${rHtml('cos',t)} ، tan ${TH} = ${rHtml('tan',t)}`)};
+}
+function gRecips(){
+ const t=triple(),f=pick(['csc','sec','cot']);
+ return{svg:triSVG({opp:t.opp,adj:t.adj,lo:''+t.opp,la:''+t.adj,lh:''+t.hyp,noRA:true,alt:'مثلث ABC'}),
+  q:`المثلث ABC فيه AB = ${t.hyp} ، BC = ${t.opp} ، AC = ${t.adj}. أثبت أنه قائم الزاوية في C ثم أوجد ${lab('csc')} و ${lab('sec')} و ${lab('cot')}.`,
+  ask:{label:`اكتب قيمة ${lab(f)} ككسر أو عدد عشري`,v:rVal(f,t),tol:.006},
+  steps:[`نستخدم عكس نظرية فيثاغورث:<br>${M(`(AC)² + (BC)² = ${t.adj}² + ${t.opp}² = ${t.adj**2+t.opp**2}`)}<br>${M(`(AB)² = ${t.hyp}² = ${t.hyp**2}`)}<br>المجموعان متساويان، إذن المثلث ABC قائم الزاوية في C.`,
+   M(`csc ${TH} = ${fr('الوتر','المقابل')} = ${rd(t.hyp,t.opp)}`),
+   M(`sec ${TH} = ${fr('الوتر','المجاور')} = ${rd(t.hyp,t.adj)}`),
+   M(`cot ${TH} = ${fr('المجاور','المقابل')} = ${rd(t.adj,t.opp)}`),
+   `تحقق: حاصل ضرب كل نسبة في مقلوبها = 1، مثل ${M(`sin ${TH} · csc ${TH} = ${rHtml('sin',t)} × ${rHtml('csc',t)} = 1`)}`],
+  final:M(`csc ${TH} = ${rHtml('csc',t)} ، sec ${TH} = ${rHtml('sec',t)} ، cot ${TH} = ${rHtml('cot',t)}`)};
+}
+function gComp(){
+ const t=triple(),which=pick(['sin','cos']),eq=which==='sin'?'cos':'sin';
+ return{svg:triSVG({opp:t.opp,adj:t.adj,lo:''+t.opp,la:''+t.adj,lh:''+t.hyp,ang2:'α'}),
+  q:`في المثلث القائم المرسوم، الزاويتان θ و α حادتان. أوجد ${lab('sin')} و ${M(`cos ${AL}`)} ثم ${M(`${which}(90° − ${TH})`)}.`,
+  ask:{label:`اكتب قيمة ${M(`${which}(90° − ${TH})`)}`,v:rVal(eq,t),tol:.006},
+  steps:[`θ و α متتامتان لأن مجموع قياسيهما 90°، أي ${M(`α = 90° − ${TH}`)}.`,
+   M(`sin ${TH} = ${fr('المقابل لـ θ','الوتر')} = ${rd(t.opp,t.hyp)}`),
+   `ضلع المثلث المقابل لـ θ هو المجاور لـ α، لذلك:<br>${M(`cos ${AL} = ${rd(t.opp,t.hyp)}`)}`,
+   `نلاحظ أن ${M(`sin ${TH} = cos ${AL} = cos(90° − ${TH})`)} وكذلك ${M(`cos ${TH} = sin ${AL} = sin(90° − ${TH})`)}.`,
+   `إذن ${M(`${which}(90° − ${TH}) = ${eq} ${TH} = ${rHtml(eq,t)}`)}`],
+  final:M(`${which}(90° − ${TH}) = ${rHtml(eq,t)}`)};
+}
+function gCalc(){
+ const f=pick(['sin','cos','tan','csc','sec','cot']),a=ri(5,85),v=trig(f,a),base={csc:'sin',sec:'cos',cot:'tan'}[f];
+ const keys=base?`${K('(')}${K(base)}${K('(')}${[...String(a)].map(K).join('')}${K(')')}${K(')')}${K('x⁻¹')}${K('=')}`:`${K(f)}${K('(')}${[...String(a)].map(K).join('')}${K(')')}${K('=')}`;
+ const d=(ri(1000,8999)/100).toFixed(2);
+ const dd=Number(d),dm=dms(dd);
+ return{q:`باستخدام الآلة الحاسبة (والزاوية بالدرجات)، أوجد ${M(`${f}(${a}°)`)}.`,
+  ask:{label:'اكتب الناتج (4 منازل عشرية)',v,tol:Math.max(.0006,Math.abs(v)*.0001)},
+  steps:[base?`${M(`${f} ${a}° = ${fr(1,`${base} ${a}°`)}`)}<br>لا يوجد زر لـ ${f} في الآلة، فنستخدم مقلوب ${base}.`:`نتأكد أن الآلة على وضع الدرجات (Degree).`,
+   `نضغط:<br><span dir="ltr">${keys}</span>`,
+   `الناتج: ${M(`${f}(${a}°) = ${fx(v,8)}`)}`],
+  final:M(`${f}(${a}°) ≈ ${fx(v,4)}`),
+  extra:`<div class="intro"><b>تحويل الزاوية إلى درجة ودقيقة وثانية:</b> الزاوية ${M(`${d}°`)} تساوي بعد الضغط على زر ${K('° ′ ″')}: ${M(dm)}</div>`};
+}
+function gAngle(){
+ const f=pick(['sin','cos','tan']);let opp,adj,hyp,lo='',la='',lh='';
+ if(f==='sin'){opp=ri(3,12);hyp=opp+ri(2,9);adj=Math.sqrt(hyp*hyp-opp*opp);lo=''+opp;lh=''+hyp}
+ else if(f==='cos'){adj=ri(3,12);hyp=adj+ri(2,9);opp=Math.sqrt(hyp*hyp-adj*adj);la=''+adj;lh=''+hyp}
+ else{opp=ri(3,12);do{adj=ri(3,12)}while(adj===opp);hyp=Math.hypot(opp,adj);lo=''+opp;la=''+adj}
+ const[n,d]=f==='sin'?[opp,hyp]:f==='cos'?[adj,hyp]:[opp,adj],th=deg(Math[f==='sin'?'asin':f==='cos'?'acos':'atan'](n/d));
+ const w=WORD[f];
+ return{svg:triSVG({opp,adj,lo,la,lh}),q:`أوجد قياس الزاوية ${TH} بالدرجات في المثلث القائم المرسوم.`,
+  ask:{label:'اكتب قياس θ بالدرجات (منزلتان عشريتان)',v:th,tol:.03},
+  steps:[`الضلعان المعلومان هما ${w[0]} و${w[1]} بالنسبة لـ θ، فنستخدم ${f}.`,
+   M(`${f} ${TH} = ${fr(w[0],w[1])} = ${fr(n,d)}`),
+   `نستخدم الدالة العكسية:<br>${M(`${TH} = ${f}⁻¹(${fr(n,d)})`)}<br><span dir="ltr">${K('shift')}${K(f+'⁻¹')}${K('(')}${K(n+'÷'+d)}${K(')')}${K('=')}</span>`,
+   `${M(`${TH} = ${fx(th,8)}°`)} وبالدرجة والدقيقة والثانية: ${M(dms(th))}`],
+  final:M(`${TH} ≈ ${fx(th,2)}° = ${dms(th)}`)};
+}
+const SIDEV=[{fn:'sin',nx:1,g:'hyp',x:'opp'},{fn:'cos',nx:1,g:'hyp',x:'adj'},{fn:'tan',nx:0,g:'opp',x:'adj'},{fn:'tan',nx:1,g:'adj',x:'opp'},{fn:'sin',nx:0,g:'opp',x:'hyp'},{fn:'cos',nx:0,g:'adj',x:'hyp'}];
+const SW={opp:'المقابل',adj:'المجاور',hyp:'الوتر'};
+function mkSide(){
+ const v=pick(SIDEV),ang=ri(20,70),g=ri(5,28),tg=trig(v.fn,ang),x=v.nx?g*tg:g/tg,s={};
+ s[v.g]=g;s[v.x]=x;
+ if(s.hyp==null)s.hyp=Math.hypot(s.opp,s.adj);else if(s.opp==null)s.opp=Math.sqrt(s.hyp**2-s.adj**2);else if(s.adj==null)s.adj=Math.sqrt(s.hyp**2-s.opp**2);
+ const L={opp:'',adj:'',hyp:''};L[v.g]=''+g;L[v.x]='x';
+ const w=WORD[v.fn],num=v.nx?'x':g,den=v.nx?g:'x';
+ const svg=triSVG({opp:s.opp,adj:s.adj,lo:L.opp,la:L.adj,lh:L.hyp,ang:ang+'°'});
+ const steps=[`المعلوم هو ${SW[v.g]} (${g}) والمطلوب هو ${SW[v.x]} (x)، فنستخدم ${v.fn}.`,
+  M(`${v.fn}(${ang}°) = ${fr(w[0],w[1])} = ${fr(num,den)}`),
+  v.nx?M(`x = ${g} × ${v.fn}(${ang}°)`):M(`x = ${fr(g,`${v.fn}(${ang}°)`)}`),
+  M(`x = ${fx(x,4)} ≈ ${fx(x,2)}`)];
+ return{v,ang,g,x,svg,steps,final:M(`x ≈ ${fx(x,2)}`)};
+}
+function gSide(){const c=mkSide();return{svg:c.svg,q:`استخدم النسب المثلثية لإيجاد قيمة x (قرّب لمنزلتين عشريتين).`,ask:{label:'اكتب قيمة x',v:c.x,tol:.03},steps:c.steps,final:c.final}}
+const MS=[[1,2],[2,3],[3,4],[1,1],[4,3],[3,2],[2,1],[3,1]];
+function gSlope(){
+ const[p,q]=pick(MS),b=ri(1,3),neg=Math.random()<.25,m=(neg?-1:1)*p/q,a=deg(Math.atan(p/q)),th=neg?180-a:a;
+ const mt=(neg?'−':'')+(q===1?(p===1?'':p):fr(p,q));
+ const eqn=M(`L : y = ${mt}x + ${b}`);
+ const st=[`معادلة المستقيم على الصورة y = m x + b، إذن ${M(`m = ${neg?'−':''}${q===1?p:fr(p,q)}`)}.`,
+  `ميل المستقيم يساوي ظل الزاوية: ${M(`tan ${TH} = m`)}`];
+ if(neg){st.push(`الميل سالب، فالزاوية منفرجة. نحسب الزاوية الحادة المرجعية ${M(`tan⁻¹(${q===1?p:fr(p,q)}) = ${fx(a,2)}°`)}`);st.push(`${M(`${TH} = 180° − ${fx(a,2)}° = ${fx(th,2)}°`)}`)}
+ else{st.push(`${M(`${TH} = tan⁻¹(${q===1?p:fr(p,q)})`)}<br><span dir="ltr">${K('shift')}${K('tan⁻¹')}${K('(')}${K(p+(q===1?'':'÷'+q))}${K(')')}${K('=')}</span>`);st.push(`${M(`${TH} = ${fx(th,8)}°`)} = ${M(dms(th))}`)}
+ return{svg:slopeSVG(m,b,th),q:`${eqn}<br>احسب قياس الزاوية ${neg?'المنفرجة':'الحادة الموجبة'} التي يصنعها المستقيم مع الاتجاه الموجب للمحور السيني.`,
+  ask:{label:'اكتب قياس θ بالدرجات',v:th,tol:.03},steps:st,final:M(`${TH} ≈ ${fx(th,2)}°`)};
+}
+function specialExpr(){
+ const m=ri(1,4),n=ri(1,6),k=ri(2,9),T=pick([1,2,3,4,5]);
+ if(T===1)return{e:`sec<sup>2</sup>(45°) + ${m===1?'':m+' · '}tan(45°) + ${n===1?'':n+' · '}sin(30°)`,v2:(2+m)*2+n,steps:[`sec 45° = √2 ⟹ sec²(45°) = 2 ، tan 45° = 1 ، sin 30° = ${fr(1,2)}`,`${M(`2 + ${m}(1) + ${n}(${fr(1,2)}) = ${2+m} + ${fr(n,2)}`)}`]};
+ if(T===2)return{e:`${k} × [ sin(30°)cos(60°) + cos(30°)sin(60°) ]`,v2:2*k,steps:[`sin 30° = ${fr(1,2)} ، cos 60° = ${fr(1,2)} ، cos 30° = ${fr('√3',2)} ، sin 60° = ${fr('√3',2)}`,`${M(`${k} × [ ${fr(1,2)}·${fr(1,2)} + ${fr('√3',2)}·${fr('√3',2)} ] = ${k} × [ ${fr(1,4)} + ${fr(3,4)} ] = ${k} × 1`)}`]};
+ if(T===3)return{e:`tan(60°)·tan(30°) + ${m===1?'':m+' · '}sin<sup>2</sup>(45°)`,v2:2+m,steps:[`tan 60° = √3 ، tan 30° = ${fr('√3',3)} ، sin 45° = ${fr('√2',2)}`,`${M(`√3 × ${fr('√3',3)} + ${m}×${fr(2,4)} = 1 + ${fr(m,2)}`)}`]};
+ if(T===4)return{e:`${m===1?'':m+' · '}cos(60°) + ${n===1?'':n+' · '}sec(60°)`,v2:m+4*n,steps:[`cos 60° = ${fr(1,2)} ⟹ sec 60° = 2`,`${M(`${m}×${fr(1,2)} + ${n}×2 = ${fr(m,2)} + ${2*n}`)}`]};
+ return{e:`cos(45°)cos(45°) − sin(45°)sin(45°) + ${k}`,v2:2*k,steps:[`cos 45° = sin 45° = ${fr('√2',2)}`,`${M(`${fr(2,4)} − ${fr(2,4)} + ${k} = ${fr(1,2)} − ${fr(1,2)} + ${k}`)}`]};
+}
+function specialTable(){
+ const R=[['30°',fr(1,2),fr('√3',2),fr('√3',3),'2',fr('2√3',3),'√3'],['45°',fr('√2',2),fr('√2',2),'1','√2','√2','1'],['60°',fr('√3',2),fr(1,2),'√3',fr('2√3',3),'2',fr('√3',3)]];
+ return `<div class="tblwrap"><table dir="ltr"><tr><th>θ</th><th>sin</th><th>cos</th><th>tan</th><th>csc</th><th>sec</th><th>cot</th></tr>${R.map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(c=>`<td class="m">${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+}
+function gSpecial(){
+ const e=specialExpr(),v=e.v2/2;
+ const fig=`<div class="sbtn" style="justify-content:center;margin-top:8px">${triSVG({opp:1,adj:1,lo:'x',la:'x',lh:'√2x',ang:'45°',noV:true})}${triSVG({opp:Math.sqrt(3)/2,adj:.5,lo:'√3x/2',la:'x/2',lh:'x',ang:'60°',noV:true})}</div>`;
+ return{q:`أوجد قيمة ${M(e.e)} دون استخدام الآلة الحاسبة.`,
+  ask:{label:'اكتب القيمة ككسر أو عدد عشري',v,tol:.011},
+  steps:[...e.steps,`المجموع: ${M(sf(e.v2,2))}`],final:M(`= ${sf(e.v2,2)}`),
+  extra:`<div class="intro"><b>جدول قيم النسب للزوايا الخاصة</b>${specialTable()}${fig}</div>`};
+}
+const APPN=['سلم كهربائي في محطة مترو','منحدر التزلج المائي','منحدر لصعود السيارات'];
+function gApps(){
+ if(Math.random()<.6){
+  const h=ri(20,80)/10,a=ri(12,35),L=h/Math.sin(rad(a)),nm=pick(APPN);
+  return{svg:triSVG({opp:h,adj:h/Math.tan(rad(a)),lo:h+' m',la:'',lh:'L',ang:a+'°',noV:true}),
+   q:`${nm}: ارتفاع أعلى نقطة فيه عن الأرض ${h} m ويميل على الأفق بزاوية ${a}°. أوجد طول المنحدر L (قرّب لمنزلتين عشريتين).`,
+   ask:{label:'اكتب L بالمتر',v:L,tol:.03},
+   steps:[`نرسم مثلثاً قائماً: المقابل للزاوية ${a}° هو الارتفاع ${h} والوتر هو المنحدر L.`,M(`sin(${a}°) = ${fr('المقابل','الوتر')} = ${fr(h,'L')}`),M(`L = ${fr(h,`sin(${a}°)`)} = ${fx(L,4)}`)],final:M(`L ≈ ${fx(L,2)} m`)};
+ }
+ const hs=ri(150,180)/100,ss=ri(80,220)/100,S=ri(300,900)/100,t=hs/ss,a=deg(Math.atan(t)),h=S*t;
+ return{svg:triSVG({opp:h,adj:S,lo:'h',la:S+' m',lh:'',ang:'θ',noV:true}),
+  q:`مشروع المظلات الشمسية: طول طالب ${hs} m وطول ظله ${ss} m في نفس اللحظة، وطول ظل سور المدرسة S = ${S} m. أوجد زاوية ارتفاع الشمس θ ثم ارتفاع السور h (قرّب لمنزلتين عشريتين).`,
+  ask:{label:'اكتب ارتفاع السور h بالمتر',v:h,tol:.03},
+  steps:[M(`tan ${TH} = ${fr('طول المتعلم','طول ظله')} = ${fr(hs,ss)} = ${fx(t,4)}`),M(`${TH} = tan⁻¹(${fx(t,4)}) ≈ ${fx(a,2)}°`),M(`tan ${TH} = ${fr('h','S')} ⟹ h = S · tan ${TH} = ${S} × ${fx(t,4)} = ${fx(h,4)}`)],final:M(`h ≈ ${fx(h,2)} m`)};
+}
+const CH=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[9,40,41],[12,35,37]];
+function tan15SVG(){
+ return `<svg class="gsvg" viewBox="0 0 300 150" role="img" aria-label="رسم لإيجاد tan 15°"><polygon class="tf" points="22,128 262,128 262,68"/><path class="dash" d="M142 128L262 68"/><path class="ra" d="M252 128V118H262"/><path class="arc" d="M142 128 m-20 0 a20 20 0 0 1 17.3 -10"/><text class="vt" x="22" y="145">D</text><text class="vt" x="142" y="145">A</text><text class="vt" x="262" y="145">B</text><text class="vt" x="272" y="66">C</text><text class="sl" x="82" y="120">2</text><text class="sl" x="202" y="146">√3</text><text class="sl s" x="268" y="104">1</text><text class="sl" x="196" y="92">2</text><text class="an" x="60" y="118">15°</text><text class="an" x="166" y="116">30°</text></svg>`;
+}
+function gChallenge(){
+ const[a0,b0,c]=pick(CH),a=a0,b=b0,p=b-a,q=c-a,r=a-2*(q-p),th=deg(Math.atan(b/a));
+ return{q:`ABC مثلث قائم الزاوية أطوال أضلاعه a و a + ${p} و a + ${q} حيث a > 0. أوجد قياس أكبر زواياه الحادة.`,
+  ask:{label:'اكتب قياس أكبر زاوية حادة بالدرجات',v:th,tol:.05},
+  steps:[`الوتر هو أطول ضلع a + ${q}. بنظرية فيثاغورث:<br>${M(`a² + (a + ${p})² = (a + ${q})²`)}`,
+   `نفك الأقواس ونبسط:<br>${M(`a² − ${2*(q-p)}a − ${q*q-p*p} = 0`)}`,
+   `نحلل: ${M(`(a − ${a})(a + ${r}) = 0`)}، وبما أن a > 0 فإن ${M(`a = ${a}`)}.`,
+   `الأضلاع: ${a} و ${b} و ${c}. أكبر زاوية حادة تقابل الضلع الأطول ${b}:<br>${M(`tan ${TH} = ${fr(b,a)} ⟹ ${TH} = tan⁻¹(${fr(b,a)}) ≈ ${fx(th,2)}°`)}`],
+  final:M(`${TH} ≈ ${fx(th,2)}°`),
+  extra:`<div class="intro"><h4>تحدٍّ: أوجد tan(15°) دون آلة حاسبة</h4><div class="prob-grid"><div class="fig">${tan15SVG()}</div><div>
+  في المثلث ABC القائم في B: ∠A = 30° و AC = 2 و BC = 1 و AB = √3. نمد BA إلى D بحيث AD = AC = 2.<br>
+  المثلث ADC متطابق الضلعين وزاوية خارجية عند A قياسها 30°، فتكون ∠D = 15°.<br>
+  في المثلث القائم DBC: DB = 2 + √3 و BC = 1، إذن<br>${M(`tan 15° = ${fr(1,'2 + √3')} = ${fr(1,'2 + √3')} × ${fr('2 − √3','2 − √3')} = 2 − √3 ≈ 0.268`)}</div></div></div>
+  <div class="intro"><h4>تحدٍّ: أثبت أن 1/x² + 1/y² = 1/z²</h4>
+  في المثلث القائم في A، ارتفاعه AD = z على الوتر، والضلعان AB = y و AC = x.<br>
+  من المثلث ABD: ${M(`sin B = ${fr('z','y')}`)} ومن المثلث ADC: ${M(`cos B = sin C = ${fr('z','x')}`)}.<br>
+  بما أن ${M('sin²B + cos²B = 1')} فإن ${M(`${fr('z²','y²')} + ${fr('z²','x²')} = 1`)}، وبقسمة الطرفين على z² نحصل على ${M(`${fr(1,'x²')} + ${fr(1,'y²')} = ${fr(1,'z²')}`)}.</div>`};
+}
+
+const LESSONS=[
+ {title:'استكشف النسب',kind:'explore',intro:`<p>المثلثات القائمة التي لها نفس الزاوية ${TH} متشابهة، فنسب أطوال أضلاعها ثابتة مهما كبر المثلث. حرّك الزاوية وغيّر طول الوتر ولاحظ القيم.</p>`},
+ {title:'النسب sin و cos و tan',gen:gRatios,intro:`<p>في المثلث القائم، بالنسبة للزاوية الحادة ${TH}:</p><div class="formulas"><div>${M(`sin ${TH} = ${fr('طول المقابل','طول الوتر')}`)}</div><div>${M(`cos ${TH} = ${fr('طول المجاور','طول الوتر')}`)}</div><div>${M(`tan ${TH} = ${fr('طول المقابل','طول المجاور')}`)}</div></div><p class="note">تسمى النسبة المثلثية الأساسية، وهي تربط أطوال الأضلاع بقياس الزاويتين الحادتين.</p>`},
+ {title:'المقلوبات csc و sec و cot',gen:gRecips,intro:`<div class="formulas"><div>${M(`csc ${TH} = ${fr(1,`sin ${TH}`)} = ${fr('الوتر','المقابل')}`)}</div><div>${M(`sec ${TH} = ${fr(1,`cos ${TH}`)} = ${fr('الوتر','المجاور')}`)}</div><div>${M(`cot ${TH} = ${fr(1,`tan ${TH}`)} = ${fr('المجاور','المقابل')}`)}</div></div><p class="note">حاصل ضرب النسبة في مقلوبها = 1 (بشرط أن لا تساوي النسبة صفراً).</p>`},
+ {title:'الزاويتان المتتامتان',gen:gComp,intro:`<p>الزاويتان المتتامتان مجموع قياسيهما 90°. وفي المثلث القائم:</p><div class="formulas"><div>${M(`sin ${TH} = cos(90° − ${TH})`)}</div><div>${M(`cos ${TH} = sin(90° − ${TH})`)}</div></div>`},
+ {title:'الآلة الحاسبة',gen:gCalc,intro:`<p>اضبط الآلة على الدرجات. لإيجاد المقلوبات نحسب النسبة الأساسية ثم نضغط ${K('x⁻¹')}.</p>`},
+ {title:'إيجاد قياس زاوية',gen:gAngle,intro:`<p>نختار النسبة التي تربط الضلعين المعلومين ثم نستخدم الدالة العكسية ${M('sin⁻¹ , cos⁻¹ , tan⁻¹')}.</p><p class="note">تذكر: sin⁻¹ لا تعني مقلوب sin، بل الدالة العكسية.</p>`},
+ {title:'إيجاد طول ضلع',gen:gSide,intro:`<p>الخطوات: اختر النسبة المثلثية المناسبة، اكتب المعادلة، حلّها لإيجاد المجهول x، ثم استخدم الآلة الحاسبة.</p>`},
+ {title:'ميل المستقيم وظل الزاوية',gen:gSlope,intro:`<p>ميل المستقيم يساوي ظل الزاوية التي يصنعها مع الاتجاه الموجب لمحور السينات: ${M(`m = tan ${TH}`)}.</p><p class="note">زاوية حادة ⟸ ميل موجب. زاوية منفرجة ⟸ ميل سالب.</p>`},
+ {title:'الزوايا الخاصة 30° و 45° و 60°',gen:gSpecial,intro:`<p>من المثلث المتطابق الضلعين (45°) والمثلث المتطابق الأضلاع (30° و 60°) نحصل على قيم دقيقة للنسب.</p>`},
+ {title:'تطبيقات حياتية',gen:gApps,intro:`<p>ارسم مثلثاً قائماً للموقف، حدّد الزاوية والأضلاع، ثم اختر النسبة المناسبة.</p>`},
+ {title:'مهارات تفكير عليا',gen:gChallenge,intro:`<p>مسائل تجمع فيثاغورث والنسب المثلثية والجبر.</p>`}
+];
+
+/* ---------- اختبار ---------- */
+const mk=(c,ds)=>{const o=shuffle([c,...ds]);return{opts:o,ci:o.indexOf(c)}};
+function ratioOpts(f,t){const seen=new Set([rKey(f,t)]),ds=[];for(const g of shuffle(Object.keys(RAT))){if(g===f)continue;const k=rKey(g,t);if(seen.has(k))continue;seen.add(k);ds.push(rHtml(g,t));if(ds.length===3)break}return mk(rHtml(f,t),ds)}
+function numOpts(v,cands,fmt){const c=fmt(v),s=new Set([c]),ds=[];for(const x of shuffle(cands)){if(!isFinite(x)||x<=0)continue;const k=fmt(x);if(!s.has(k)){s.add(k);ds.push(k)}if(ds.length===3)break}let i=1;while(ds.length<3){const k=fmt(v*(1+.17*i));if(!s.has(k)){s.add(k);ds.push(k)}i++}return mk(c,ds)}
+const dg=x=>fx(x,2)+'°';
+function xRatio(){const t=triple(),f=pick(['sin','cos','tan']);return{svg:triSVG({opp:t.opp,adj:t.adj,lo:''+t.opp,la:''+t.adj,lh:''+t.hyp}),q:`في المثلث القائم المرسوم، ما قيمة ${lab(f)}؟`,...ratioOpts(f,t),exp:M(`${f} ${TH} = ${fr(WORD[f][0],WORD[f][1])} = ${rd(...RAT[f](t))}`)}}
+function xRecip(){const t=triple(),f=pick(['csc','sec','cot']);return{svg:triSVG({opp:t.opp,adj:t.adj,lo:''+t.opp,la:''+t.adj,lh:''+t.hyp}),q:`في المثلث القائم المرسوم، ما قيمة ${lab(f)}؟`,...ratioOpts(f,t),exp:M(`${f} ${TH} = ${fr(WORD[f][0],WORD[f][1])} = ${rd(...RAT[f](t))}`)}}
+function xHidden(){const t=triple(),f=pick(['sin','cos','tan']);return{svg:triSVG({opp:t.opp,adj:t.adj,lo:''+t.opp,la:''+t.adj,lh:'?'}),q:`المثلث قائم الزاوية وطولا ضلعيه القائمين ${t.opp} و ${t.adj}. ما قيمة ${lab(f)}؟`,...ratioOpts(f,t),exp:`الوتر ${M(`= √(${t.opp}² + ${t.adj}²) = ${t.hyp}`)} ثم ${M(`${f} ${TH} = ${rd(...RAT[f](t))}`)}`}}
+function xComp(){const t=triple(),w=pick(['sin','cos']),e=w==='sin'?'cos':'sin';return{svg:triSVG({opp:t.opp,adj:t.adj,lo:''+t.opp,la:''+t.adj,lh:''+t.hyp,ang2:'α'}),q:`في المثلث القائم المرسوم، ما قيمة ${M(`${w}(90° − ${TH})`)}؟`,...ratioOpts(e,t),exp:M(`${w}(90° − ${TH}) = ${e} ${TH} = ${rHtml(e,t)}`)}}
+function xSpecial(){const e=specialExpr(),v2=e.v2,c=sf(v2,2),s=new Set([c]),ds=[];for(const d of shuffle([1,-1,2,-2,3,-3,4])){const x=v2+d;if(x<=0)continue;const k=sf(x,2);if(!s.has(k)){s.add(k);ds.push(k)}if(ds.length===3)break}return{q:`ما قيمة ${M(e.e)}؟`,...mk(c,ds),exp:e.steps.join('<br>')+`<br>= ${M(c)}`}}
+function xAngle(){const f=pick(['sin','cos','tan']);let opp,adj,hyp,lo='',la='',lh='';
+ if(f==='sin'){opp=ri(3,12);hyp=opp+ri(2,9);adj=Math.sqrt(hyp*hyp-opp*opp);lo=''+opp;lh=''+hyp}else if(f==='cos'){adj=ri(3,12);hyp=adj+ri(2,9);opp=Math.sqrt(hyp*hyp-adj*adj);la=''+adj;lh=''+hyp}else{opp=ri(3,12);do{adj=ri(3,12)}while(adj===opp);hyp=Math.hypot(opp,adj);lo=''+opp;la=''+adj}
+ const[n,d]=f==='sin'?[opp,hyp]:f==='cos'?[adj,hyp]:[opp,adj],r=n/d,th=deg(Math[f==='sin'?'asin':f==='cos'?'acos':'atan'](r));
+ const c=[90-th,deg(Math.atan(r)),r<1?deg(Math.acos(r)):0,r<=1?deg(Math.asin(r)):0,th*.8,th*1.2];
+ return{svg:triSVG({opp,adj,lo,la,lh}),q:`ما قياس الزاوية ${TH} في المثلث القائم المرسوم؟`,...numOpts(th,c,dg),exp:M(`${f} ${TH} = ${fr(n,d)} ⟹ ${TH} = ${f}⁻¹(${fr(n,d)}) ≈ ${dg(th)}`)}}
+function xSide(){const c=mkSide(),t=['sin','cos','tan'],a=c.ang,g=c.g;const cands=[];for(const f of t){cands.push(g*trig(f,a),g/trig(f,a))}
+ return{svg:c.svg,q:`ما قيمة x في المثلث القائم المرسوم (لأقرب منزلتين عشريتين)؟`,...numOpts(c.x,cands,x=>fx(x,2)),exp:c.steps.slice(1).join('<br>')}}
+function xSlope(){const[p,q]=pick(MS),b=ri(1,3),m=p/q,a=deg(Math.atan(m));const mt=q===1?(p===1?'':p):fr(p,q);
+ return{q:`ما قياس الزاوية الحادة التي يصنعها المستقيم ${M(`y = ${mt}x + ${b}`)} مع الاتجاه الموجب لمحور السينات؟`,...numOpts(a,[90-a,deg(Math.atan(m+1)),a*.5,deg(Math.atan(m*2))],dg),exp:M(`m = tan ${TH} ⟹ ${TH} = tan⁻¹(${q===1?p:fr(p,q)}) ≈ ${dg(a)}`)}}
+function xTF(){const k=ri(2,9),n=ri(2,5);
+ const P=[[M('sin θ · csc θ = 1')+' (حيث sin θ ≠ 0)',true,'حاصل ضرب النسبة في مقلوبها = 1'],[M('cos θ · tan θ = sin θ'),true,'tan θ = sin θ ÷ cos θ'],[M('sin θ · cot θ = cos θ'),true,'cot θ = cos θ ÷ sin θ'],[M('tan θ = cos θ ÷ sin θ'),false,'الصحيح tan θ = sin θ ÷ cos θ'],[M('sec θ · sin θ = 1'),false,'الصحيح sec θ · cos θ = 1'],[M('sin(90° − θ) = sin θ'),false,'sin(90° − θ) = cos θ'],[M('cos(90° − θ) = sin θ'),true,'الزاويتان θ و 90° − θ متتامتان'],[M('sin²θ + cos²θ = −1'),false,'المجموع يساوي 1'],[M('sin 30° = cos 60°'),true,'زاويتان متتامتان'],[M('tan 45° = √2'),false,'tan 45° = 1'],[M('sec 60° = ')+M(fr(1,2)),false,'sec 60° = 2'],[`قياس الزاوية التي يصنعها المستقيم ${M(`y = x + ${k}`)} مع الاتجاه الموجب لمحور السينات هو 45°`,true,'الميل 1 = tan 45°'],[`قياس الزاوية التي يصنعها المستقيم ${M(`y = √3 x + ${k}`)} مع الاتجاه الموجب لمحور السينات هو 60°`,true,'الميل √3 = tan 60°'],[`قياس الزاوية التي يصنعها المستقيم ${M(`y = ${n}x + ${k}`)} مع الاتجاه الموجب لمحور السينات هو 45°`,false,`الميل ${n} ≠ 1 فالزاوية ليست 45°`]];
+ const[s,v,e]=pick(P);return{q:`اختر صح أم خطأ: ${s}`,opts:['صح','خطأ'],ci:v?0:1,exp:e}}
+function xApp(){const h=ri(20,80)/10,a=ri(12,35),L=h/Math.sin(rad(a));
+ return{svg:triSVG({opp:h,adj:h/Math.tan(rad(a)),lo:h+' m',la:'',lh:'L',ang:a+'°',noV:true}),q:`منحدر ارتفاع قمته ${h} m ويميل على الأفق بزاوية ${a}°. ما طول المنحدر L لأقرب منزلتين عشريتين؟`,...numOpts(L,[h/Math.cos(rad(a)),h*Math.sin(rad(a)),h/Math.tan(rad(a)),h*Math.cos(rad(a))],x=>fx(x,2)+' m'),exp:M(`sin(${a}°) = ${fr(h,'L')} ⟹ L = ${fr(h,`sin(${a}°)`)} ≈ ${fx(L,2)}`)}}
+const QB=[xRatio,xRecip,xHidden,xComp,xSpecial,xAngle,xSide,xSlope,xTF,xApp];
+
+/* ---------- واجهة ---------- */
+const LOGO='<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><polygon points="6,40 40,40 40,10" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path class="a" d="M20 40A14 14 0 0 0 16.5 30.7" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M34 40V34H40" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const IC={wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.3A8.5 8.5 0 1 1 8.6 19L4 20z"/><path d="M9.5 9.5c.4 2 2 3.6 4 4l1.2-1.2-1.8-.9-.8.6c-.8-.4-1.4-1-1.8-1.8l.6-.8-.9-1.8z"/></svg>',tg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.2L11 20l3.2-4.6L19 19z"/><path d="M9 13.2L21 4"/></svg>',ig:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg>',gr:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5"/><path d="M15 14.4c2.6-.4 4.7.9 5.5 3.6"/></svg>',hs:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg>'};
+let app,isT=false,cur=0,prob=null,shown=0,ex=null;
+
+function viewLogin(){
+ app.innerHTML=`<div class="wrap"><main class="login"><section class="card login-card"><div class="brand">${LOGO}<div><h1>مهندس الرياضيات</h1><p class="grade">الصف العاشر</p></div></div>
+ <p class="sub">الوحدة الثالثة · حساب المثلثات<br>3-1 النسب المثلثية الأساسية ومقلوباتها</p>
+ <form id="lf" autocomplete="off"><label for="pw">كلمة السر</label><div class="pwrow"><input id="pw" type="password" autocomplete="off" required><button class="btn pri" type="submit">دخول</button></div><p id="err" class="err" role="alert" hidden>كلمة السر غير صحيحة، اطلبها من معلمك.</p></form></section>
+ <nav class="icons" aria-label="روابط التواصل">
+ <a class="ic" href="${LINKS.wa1}" target="_blank" rel="noopener">${IC.wa}<span>للاستفسارات اضغط هنا<span class="num">+96569943365</span></span></a>
+ <a class="ic" href="${LINKS.tg}" target="_blank" rel="noopener">${IC.tg}<span>انضم إلى التليجرام لمزيد من الملفات</span></a>
+ <a class="ic" href="${LINKS.ig}" target="_blank" rel="noopener">${IC.ig}<span>للمزيد من الاختبارات انضم إلى إنستجرام</span></a>
+ <a class="ic" href="${LINKS.wac}" target="_blank" rel="noopener">${IC.gr}<span>الانضمام إلى مجتمع الواتساب</span></a>
+ <a class="ic" href="${LINKS.wa2}" target="_blank" rel="noopener">${IC.hs}<span>اضغط هنا للتواصل</span></a>
+ </nav></main></div>`;
+ $('#lf').addEventListener('submit',e=>{e.preventDefault();const h=hp($('#pw').value);
+  if(h===CFG.sp||h===CFG.tp){isT=h===CFG.tp;try{sessionStorage.setItem('mr10a',CFG.sp)}catch(_){}viewApp()}else{$('#err').hidden=false;$('#pw').select()}});
+ $('#pw').focus();
+}
+function viewApp(){
+ app.innerHTML=`<div class="wrap"><header class="top"><div class="brand sm">${LOGO}<div><b>مهندس الرياضيات</b><p class="grade">الصف العاشر</p></div></div><div><button class="lnk" id="bT">لوحة المعلم</button><button class="lnk" id="bO">خروج</button></div></header>
+ <section class="lesson-head"><span class="chip">الصف العاشر</span><h1>3-1 النسب المثلثية الأساسية ومقلوباتها</h1><p>الوحدة الثالثة · حساب المثلثات</p></section>
+ <nav class="tabs" role="tablist"><button role="tab" data-t="explain">شرح تفاعلي</button><button role="tab" data-t="exam">الاختبار</button></nav><div id="stage"></div></div>`;
+ $$('.tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.t)));
+ $('#bT').addEventListener('click',()=>go('teacher'));
+ $('#bO').addEventListener('click',()=>{try{sessionStorage.removeItem('mr10a')}catch(_){}isT=false;ex=null;viewLogin()});
+ go('explain');
+}
+function go(t){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$('#stage').innerHTML='';({explain:viewExplain,exam:viewExam,teacher:viewTeacher})[t]()}
+
+function viewExplain(){
+ $('#stage').innerHTML=`<div class="explain"><nav class="llist" aria-label="دروس الشرح">${LESSONS.map((l,i)=>`<button data-i="${i}" class="${i===cur?'on':''}"><span class="no">${i+1}</span>${l.title}</button>`).join('')}</nav><article id="lesson" class="lesson card"></article></div>`;
+ $$('.llist button').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;$$('.llist button').forEach(x=>x.classList.toggle('on',x===b));renderLesson();$('#lesson').scrollIntoView({block:'start',behavior:'smooth'})}));
+ renderLesson();
+}
+function renderLesson(){const L=LESSONS[cur];$('#lesson').innerHTML=`<h2>${L.title}</h2><div class="intro">${L.intro}</div><div id="body"></div>`;L.kind==='explore'?mountExplore():newProblem()}
+function newProblem(){prob=LESSONS[cur].gen();shown=0;drawProblem()}
+function drawProblem(){const p=prob;
+ $('#body').innerHTML=`<section class="prob"><div class="prob-h"><h3>مسألة</h3><button class="btn" id="bNew">مسألة جديدة بأرقام مختلفة</button></div>
+ <div class="prob-grid"><div class="fig">${p.svg||''}</div><div><p class="q">${p.q}</p>${p.ask?`<form id="af" class="ask" autocomplete="off"><label for="ans">${p.ask.label}</label><div class="ar"><input id="ans" inputmode="decimal"><button class="btn pri" type="submit">تحقق</button></div><p id="fb" class="fb" role="status"></p></form>`:''}</div></div>
+ <div class="steps" id="steps"></div><div class="sbtn"><button class="btn" id="bStep">اعرض الخطوة التالية</button><button class="btn lite" id="bAll">اعرض الحل كاملاً</button></div></section>${p.extra||''}`;
+ $('#bNew').addEventListener('click',newProblem);
+ $('#bStep').addEventListener('click',nextStep);
+ $('#bAll').addEventListener('click',()=>{while(shown<=prob.steps.length)nextStep()});
+ const af=$('#af');if(af)af.addEventListener('submit',e=>{e.preventDefault();const v=parseNum($('#ans').value),fb=$('#fb');
+  if(isNaN(v)){fb.className='fb bad';fb.textContent='اكتب رقماً أو كسراً مثل 3/5';return}
+  if(Math.abs(v-p.ask.v)<=p.ask.tol){fb.className='fb ok';fb.textContent='إجابة صحيحة، أحسنت. جرّب مسألة جديدة.'}else{fb.className='fb bad';fb.textContent='الإجابة غير صحيحة، راجع الخطوات وحاول مرة أخرى.'}});
+}
+function nextStep(){const p=prob,box=$('#steps');if(!box||shown>p.steps.length)return;
+ const fin=shown===p.steps.length;const html=fin?`<b>الناتج:</b> ${p.final}`:p.steps[shown];
+ const d=document.createElement('div');d.className='step'+(fin?' fin':'');d.innerHTML=`<span class="sn">${fin?'✓':shown+1}</span><div>${html}</div>`;box.appendChild(d);shown++;
+ if(shown>p.steps.length){$('#bStep').hidden=true;$('#bAll').hidden=true}}
+
+function mountExplore(){
+ $('#body').innerHTML=`<section class="prob"><div class="explore"><div class="fig" id="exf"></div><div class="ctl"><label for="sl">الزاوية θ = <b id="sv">37</b>°</label><input id="sl" type="range" min="5" max="85" value="37"><fieldset><legend>طول الوتر</legend>${[5,10,20].map((h,i)=>`<label class="rad"><input type="radio" name="hy" value="${h}" ${i===1?'checked':''}>${h}</label>`).join('')}</fieldset><div class="rt" id="rt"></div></div></div><p class="hint">غيّر طول الوتر وستلاحظ أن قيم النسب لا تتغير، لأن المثلثات متشابهة.</p></section>`;
+ const up=()=>{const a=+$('#sl').value,H=+$('input[name=hy]:checked').value,o=H*Math.sin(rad(a)),j=H*Math.cos(rad(a));$('#sv').textContent=a;
+  $('#exf').innerHTML=triSVG({opp:o,adj:j,lo:fx(o,2),la:fx(j,2),lh:''+H,ang:a+'°',noV:true});
+  const rows=[['sin',o,H],['cos',j,H],['tan',o,j],['csc',H,o],['sec',H,j],['cot',j,o]];
+  $('#rt').innerHTML=rows.map(r=>`<div>${M(`${r[0]} ${a}° = ${fr(fx(r[1],2),fx(r[2],2))} ≈ ${fx(r[1]/r[2],4)}`)}</div>`).join('')};
+ $('#sl').addEventListener('input',up);$$('input[name=hy]').forEach(r=>r.addEventListener('change',up));up();
+}
+
+/* الاختبار */
+function viewExam(){if(!ex)ex={ph:'name',name:''};drawExam()}
+function drawExam(){const st=$('#stage');
+ if(ex.ph==='name'){
+  st.innerHTML=`<section class="card xcard"><h2>اختبار النسب المثلثية الأساسية ومقلوباتها</h2><ul><li>10 أسئلة اختيار من متعدد من أفكار الدرس بأرقام جديدة في كل مرة.</li><li>يمكنك الرجوع إلى أي سؤال قبل إنهاء الاختبار.</li><li>في النهاية يمكنك إرسال نتيجتك إلى المعلم عبر واتساب.</li></ul>
+  <form id="nf" autocomplete="off"><label for="nm">اكتب اسمك الكامل (إجباري)</label><input id="nm" type="text" maxlength="40" value="${esc(ex.name)}"><div class="acts"><button class="btn pri" id="nb" type="submit">متابعة</button></div></form></section>`;
+  const nm=$('#nm'),nb=$('#nb'),chk=()=>{nb.disabled=nm.value.trim().length<3};nm.addEventListener('input',chk);chk();
+  $('#nf').addEventListener('submit',e=>{e.preventDefault();if(nm.value.trim().length<3)return;ex.name=nm.value.trim().replace(/\s+/g,' ');ex.ph='confirm';drawExam()});
+ }else if(ex.ph==='confirm'){
+  st.innerHTML=`<section class="card xcard"><h2>تأكيد الاسم</h2><p>اسمك في الاختبار: <b id="cn"></b></p><p class="note">سيظهر هذا الاسم في نتيجتك التي ترسلها لمعلمك. تأكد من كتابته صحيحاً قبل البدء.</p><div class="acts"><button class="btn pri" id="go">تأكيد وبدء الاختبار</button><button class="btn lite" id="ed">تعديل الاسم</button></div></section>`;
+  $('#cn').textContent=ex.name;
+  $('#ed').addEventListener('click',()=>{ex.ph='name';drawExam()});
+  $('#go').addEventListener('click',()=>{ex.qs=QB.map(f=>f());ex.ans=Array(10).fill(-1);ex.i=0;ex.ph='run';drawExam()});
+ }else if(ex.ph==='run'){
+  const q=ex.qs[ex.i],i=ex.i,left=ex.ans.map((a,k)=>a<0?k+1:0).filter(Boolean);
+  st.innerHTML=`<section class="card xcard"><div class="xmeta"><span>السؤال ${i+1} من 10</span><span id="xn"></span></div><div class="bar"><i style="width:${(i+1)*10}%"></i></div>
+  ${q.svg?`<div class="fig">${q.svg}</div>`:''}<p class="q">${q.q}</p><div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}" aria-pressed="${ex.ans[i]===k}">${o}</button>`).join('')}</div>
+  <div class="nav"><button class="btn lite" id="pv" ${i===0?'disabled':''}>السابق</button>${i<9?'<button class="btn" id="nx">التالي</button>':`<button class="btn pri" id="fn" ${left.length?'disabled':''}>إنهاء الاختبار</button>`}</div>${i===9&&left.length?`<p class="note">أجب عن الأسئلة المتبقية أولاً: ${left.join('، ')}</p>`:''}</section>`;
+  $('#xn').textContent=ex.name;
+  $$('.opt').forEach(b=>b.addEventListener('click',()=>{ex.ans[i]=+b.dataset.k;drawExam()}));
+  const pv=$('#pv'),nx=$('#nx'),fn=$('#fn');
+  pv.addEventListener('click',()=>{ex.i--;drawExam()});if(nx)nx.addEventListener('click',()=>{ex.i++;drawExam()});
+  if(fn)fn.addEventListener('click',()=>{ex.ph='done';drawExam()});
+ }else{
+  const sc=ex.qs.filter((q,k)=>ex.ans[k]===q.ci).length,pct=Math.round(sc*10),wrong=ex.qs.map((q,k)=>ex.ans[k]===q.ci?0:k+1).filter(Boolean);
+  const grade=pct>=90?'ممتاز':pct>=80?'جيد جداً':pct>=65?'جيد':'يحتاج إلى مراجعة';
+  const msg=`مهندس الرياضيات - الصف العاشر\nاختبار: النسب المثلثية الأساسية ومقلوباتها\nالطالب: ${ex.name}\nالنتيجة: ${sc} من 10 (${pct}%) - ${grade}\nالأسئلة الخاطئة: ${wrong.length?wrong.join('، '):'لا يوجد'}`;
+  const wa=String(CFG.wa||'').replace(/\D/g,'');
+  st.innerHTML=`<section class="card xcard"><div class="res"><div class="score">${sc} / 10</div><h2 id="rn"></h2><p>${pct}% · ${grade}</p></div>
+  <h3>إرسال النتيجة إلى المعلم</h3><div class="msgbox" id="mb"></div><div class="acts"><a class="btn pri" id="wl" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">إرسال النتيجة للمعلم عبر واتساب</a><button class="btn" id="cp">نسخ نص النتيجة</button></div><p class="note" id="cn2">يفتح الزر واتساب بالرسالة جاهزة، ثم اضغط إرسال داخل واتساب.</p>
+  <h3 style="margin-top:18px">مراجعة الإجابات</h3>${ex.qs.map((q,k)=>{const ok=ex.ans[k]===q.ci;return`<details class="rv ${ok?'ok':'no'}"><summary>السؤال ${k+1}: ${ok?'صحيح':'خطأ'}</summary><div class="in">${q.svg?`<div class="fig">${q.svg}</div>`:''}<p class="q">${q.q}</p><p>إجابتك: ${ex.ans[k]>=0?`<b class="m" dir="ltr">${q.opts[ex.ans[k]]}</b>`:'بدون إجابة'}<br>الإجابة الصحيحة: <b class="m" dir="ltr">${q.opts[q.ci]}</b></p><p class="note">${q.exp}</p></div></details>`}).join('')}
+  <div class="acts"><button class="btn" id="re">اختبار جديد بأرقام مختلفة</button></div></section>`;
+  $('#rn').textContent=ex.name;$('#mb').textContent=msg;
+  $('#cp').addEventListener('click',()=>{const done=()=>{$('#cn2').textContent='تم نسخ النص، الصقه في واتساب.'};try{navigator.clipboard.writeText(msg).then(done,()=>{sel()})}catch(_){sel()}
+   function sel(){const r=document.createRange();r.selectNodeContents($('#mb'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#cn2').textContent='حدّدنا النص، انسخه يدوياً.'}});
+  $('#re').addEventListener('click',()=>{const n=ex.name;ex={ph:'confirm',name:n};drawExam()});
+ }
+}
+
+/* المعلم */
+function viewTeacher(){
+ const st=$('#stage');
+ if(!isT){
+  st.innerHTML=`<section class="card xcard"><h2>لوحة المعلم</h2><form id="tg" autocomplete="off"><label for="tc">رمز المعلم</label><input id="tc" type="password"><p id="te" class="err" hidden>الرمز غير صحيح.</p><div class="acts"><button class="btn pri" type="submit">فتح</button></div></form></section>`;
+  $('#tg').addEventListener('submit',e=>{e.preventDefault();if(hp($('#tc').value)===CFG.tp){isT=true;viewTeacher()}else $('#te').hidden=false});return;
+ }
+ st.innerHTML=`<section class="card xcard"><h2>لوحة المعلم</h2><form id="tf" class="tform" autocomplete="off">
+ <div><label for="np">كلمة سر الطلاب الجديدة</label><input id="np" type="text" placeholder="اتركها فارغة لعدم التغيير"><p class="note">تتحكم هذه الكلمة في دخول الطلاب إلى الشرح والاختبار. الكلمة الحالية مخفية.</p></div>
+ <div><label for="nt">رمز المعلم الجديد (اختياري)</label><input id="nt" type="text" placeholder="اتركه فارغاً لعدم التغيير"></div>
+ <div><label for="nw">رقم واتساب المعلم لاستلام النتائج</label><input id="nw" type="tel" inputmode="numeric" dir="ltr" value="${esc(CFG.wa||'')}"><p class="note">مع رمز الدولة وبدون + أو أصفار، مثال: 96569943365</p></div>
+ <p id="ts" class="fb" role="status"></p><div class="acts"><button class="btn pri" type="submit">حفظ وتعميم على جميع الطلاب</button></div></form>
+ <p class="note">يسري التغيير على كل الطلاب عند فتح الموقع، ومن يكون الموقع مفتوحاً عنده تُعاد تهيئة الصفحة. لا يمكن الحفظ إلا من حسابك كصاحب للموقع.</p></section>`;
+ $('#tf').addEventListener('submit',async e=>{e.preventDefault();const ts=$('#ts'),np=$('#np').value.trim(),nt=$('#nt').value.trim(),nw=norm($('#nw').value).replace(/\D/g,'');
+  const bad=m=>{ts.className='fb bad';ts.textContent=m};
+  if(np&&np.length<3)return bad('كلمة السر 3 أحرف أو أرقام على الأقل.');
+  if(nt&&nt.length<4)return bad('رمز المعلم 4 أحرف أو أرقام على الأقل.');
+  if(nw.length<8||nw.length>15)return bad('رقم واتساب غير صحيح.');
+  const nc={sp:np?hp(np):CFG.sp,tp:nt?hp(nt):CFG.tp,wa:nw};
+  ts.className='fb';ts.textContent='جارٍ الحفظ...';
+  try{await saveCfg(nc);ts.className='fb ok';ts.textContent='تم الحفظ.'}
+  catch(err){const c=err&&err.code;bad(c==='conflict'?'تعارض مع نسخة أحدث، أعد فتح الصفحة وحاول مرة أخرى.':c==='not_writer'||c==='not_granted'||err.message==='unavailable'?'هذا العرض لا يسمح بالحفظ. افتح الموقع من حسابك كصاحب له ثم احفظ.':'تعذر الحفظ، حاول مرة أخرى.');try{sessionStorage.setItem('mr10a',CFG.sp)}catch(_){}}});
+}
+function buildDoc(nc){
+ const css=$('#css').textContent,main=$('#main').textContent,cj=JSON.stringify(nc).replace(/</g,'\\u003c');
+ return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+RESET+'</style></head><body><title>'+TITLE+'</title><meta name="claude:viewport-fit-sides" content="cover"><link id="fonts" rel="stylesheet" href="'+FONTS+'"><style id="css">'+css+'</style><div id="app"></div><script id="cfg" type="application/json">'+cj+'<\/script><script id="main">'+main+'<\/script></body></html>';
+}
+async function saveCfg(nc){
+ let art=null;try{art=window.claude&&await window.claude.use('artifact')}catch(_){}
+ if(!art)throw new Error('unavailable');
+ try{sessionStorage.setItem('mr10a',nc.sp)}catch(_){}
+ await art.publish(buildDoc(nc));
+}
+function boot(){
+ app=$('#app');document.documentElement.setAttribute('dir','rtl');document.documentElement.lang='ar';
+ let ok=false;try{ok=sessionStorage.getItem('mr10a')===CFG.sp}catch(_){}
+ ok?viewApp():viewLogin();
+}
+if(HAS)boot();else if(typeof module!=='undefined')module.exports={LESSONS,QB};
+</script>
+
+</body></html>
